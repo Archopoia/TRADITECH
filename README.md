@@ -10,19 +10,13 @@ start public/index.html   # Windows
 # or: python -m http.server 8080 --directory public
 ```
 
-## GitHub Pages (private repo)
+## GitHub Pages
 
-Workflow: `.github/workflows/pages.yml` deploys `public/` on every push.
+**Live:** https://archopoia.github.io/TRADITECH/
 
-**Requires GitHub Pro** (free plan cannot enable Pages on private repos). After upgrading:
+Repo is **public**. Workflow `.github/workflows/pages.yml` rebuilds and deploys `public/` on push to `master`.
 
-1. https://github.com/settings/billing → Pro  
-2. Repo → Settings → Pages → Source: **GitHub Actions**  
-3. Re-run the `Deploy pipeline board` workflow  
-
-Site URL will be `https://archopoia.github.io/TRADITECH/`  
-
-Note: even with Pro, the *published* URL is world-readable. Keep the repo private for source control; don’t put secrets in the HTML. For a truly private URL you need Enterprise “Private Pages” or an auth proxy.
+Re-deploy manually: Actions → **Deploy pipeline board** → Run workflow.
 
 ## Layout
 
