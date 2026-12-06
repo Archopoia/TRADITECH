@@ -1,0 +1,341 @@
+{
+  "skills": {
+    "account-scoring": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "b645f047a26a368227615a20dd57c5406faec801655e4154e715a1091af8bbd4",
+      "skillPath": "account-scoring/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "agentic-engagement": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "4311ae2f3461f0efffc67411db92ec3e4f8d32dd52aaf48bb3abc2954d48b5c0",
+      "skillPath": "agentic-engagement/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "apollo-to-cargo": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "d61edb223da1169b40c91bcb13863a4cd0dc0534560dc5cde735ef846dee647d",
+      "skillPath": "apollo-to-cargo/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "ask-cargo": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "c3d372b00e003ddc146553dfbcb8f526526737858f793cf73a049879797fc3e5",
+      "skillPath": "ask-cargo/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "build-tam-list": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "a30773b58bff8df127e53ce068e23d38f6e68ac4155b13a627924624d3eeda2b",
+      "skillPath": "build-tam-list/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "call-capture": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "c65e11344df846a5de783cbb7f4665c18fe693d701463d096a1def6cbd9f947e",
+      "skillPath": "call-capture/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "clay-to-cargo": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "9fbf7980755b3cfb8d9793ed40dba16d01e22a8d687de6f4aeef1d062f894da0",
+      "skillPath": "clay-to-cargo/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "contact-sourcing": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "d72c5bf4c39a28b6dba2178e38ac8ec6569eb178e3de46ead764e77541099319",
+      "skillPath": "contact-sourcing/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "create-gtm-skill": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "d71329a44316a32469bb01c544953bd16a042d1d2a7cd4a7259588246b0519a9",
+      "skillPath": ".agents/skills/create-gtm-skill/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "crm-deduplication": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "ef33a1c4320ca069532e24c0071d4a877de76f991930d91e30021fb3b5d070a9",
+      "skillPath": "crm-deduplication/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "crm-enrichment": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "cfe0030039f7ccef2b9829a1225cb19bc98ac24088e241a9800a713be828c771",
+      "skillPath": "crm-enrichment/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "enrich-company-data": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "8a5f7f00b819d7803f99a60535a110f1eaaa6de3c4d9c0469bcefa1b637b0b48",
+      "skillPath": "enrich-company-data/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "enrich-linkedin-profile": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "5a2634ca31375a8db6d1ab1260b88cd3edd2e722cd7f35f693ec77ae64c09d49",
+      "skillPath": "enrich-linkedin-profile/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "expansion-signals": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "ed02e5d37fbfc5b13a7969137044c811a0273e201b5c031b7b5c9afa85a569c9",
+      "skillPath": "expansion-signals/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "extract-sales-navigator-search": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "82403e3723f60cbe8c762e93e90590c08a32b3bcc4b32bc16dd6d4f95e8c536a",
+      "skillPath": "extract-sales-navigator-search/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-b2b-leads": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "34004486209b9536486b8871f84f78faf97d19f0b1cf09e923455fafa8644c0e",
+      "skillPath": "find-b2b-leads/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-companies-using-tech": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "f9968fad783e7a8e43aeec69f3248a6f5922785cbc01bfdbde45f5c6510d79f8",
+      "skillPath": "find-companies-using-tech/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-linkedin-url": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "987fc0053c74d4b6d00b3b07880780e194c3d1466cfd1844bd09ad0ca42f50c1",
+      "skillPath": "find-linkedin-url/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-portfolio-companies": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "e80b6de309b35716078f9825689181a69a2c425da22bb66ab2d7879350a936a4",
+      "skillPath": "find-portfolio-companies/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-stakeholders": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "44afb3f2ad929ee31e5a2693c22de7f93453c8e2882290872f309754eec83b83",
+      "skillPath": "find-stakeholders/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "find-work-email": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "ed63190b2c110fcba357d9c21e7cbb8862d249146edf0370255b4832e5e7929e",
+      "skillPath": "find-work-email/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "goal-coverage": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "c8892474a186b744ad1362352b422a86e5d42c4296336470b1f550b4f6527729",
+      "skillPath": "goal-coverage/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "inbound-qualification": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "a0d041a26811daa93e831bfcfaa0aa705d5645d1653217dcc7b68cc8ce283e4c",
+      "skillPath": "inbound-qualification/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "linkedin-content": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "abcadf7073642aad0473d85d38b0f0f5ee176e14906843dc2e661c101fad4ddc",
+      "skillPath": "linkedin-content/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "meeting-prep": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "d8730c581e097bebfb2da4f71e74a32d7a867a0c457a0c197505cc3be208acd6",
+      "skillPath": "meeting-prep/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "monitor-buying-signals": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "e71b6e9f0bd30b7867cd09244d6127565bc4206c32c0279dfb419156592c9e7f",
+      "skillPath": "monitor-buying-signals/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "new-hire-detection": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "ab51f3015914679c10caf2f82e20991f227ee6963aab3432a7136869c9bb97cb",
+      "skillPath": "new-hire-detection/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "next-step-tracker": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "90572885fe96c75085cd29b7655282f5314bdcd943aca4235a48dea7ff851eb5",
+      "skillPath": "next-step-tracker/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "readiness-scoring": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "5dc6e7c7abdec3ce23f94d524b0b70e2701e31828bb18385cd4159f1e95ea462",
+      "skillPath": "readiness-scoring/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "research-account": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "c110836aa3a6b3ebefe8a8084c345340c624349d8d7de63f96cb0e2490d19192",
+      "skillPath": "research-account/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "score-leads": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "bbbc17a2384b12d07c4e56dd09bd279f0b7dba91b4c24e6f15b10bcd8bdc179a",
+      "skillPath": "score-leads/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "social-listening": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "854974de82e491b4b69acb2e9346e72ac09e0685fba0e7549f69fb2efc5c20ca",
+      "skillPath": "social-listening/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "stalled-deal-nudge": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "00fc06c0300f176c54b366ca8a24d78421283cc21cf4e2a63a47285f2480d920",
+      "skillPath": "stalled-deal-nudge/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "standup": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "c2c290b65a7725d0b1c0bfbc16d4a2f3291fc1c221fdc98e3d495b258ee7c8c9",
+      "skillPath": "standup/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "tam-building": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "b45e0887201ffe00e515e7e6bad75eac2bd6afe9aaed3cee73b38b3c2d800aad",
+      "skillPath": "tam-building/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "tam-building-advanced": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "5c16110c553a50c96c5f91d5905d63d42d0804b5e8b1aee778cb16866ddf6519",
+      "skillPath": "tam-building-advanced/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "track-funding-rounds": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "ace615d2fbb31acc60cc07c48386bcf1a1eded9e7e259154fe68cd47c16ace91",
+      "skillPath": "track-funding-rounds/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "track-job-changes": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "cd06fcc5362f63ce987467f7a067a9095f41f82f2a90c3f831d7a87baf9ebf25",
+      "skillPath": "track-job-changes/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "verify-email-list": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "3fd0fe5aa3cad29be51aad3de795a3f2d1b65b8b53a229e96b68059e8b6d50bc",
+      "skillPath": "verify-email-list/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "visitor-identification": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "4ec47c425b65ec9d2e4477223027cc6c5e02e598726e943a840708194b58aaa2",
+      "skillPath": "visitor-identification/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "waterfall-enrichment": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "31ab69f95d8ca7a7d2d1b17a693baf35071dc8d8bb38a759676be4d934e875dd",
+      "skillPath": "waterfall-enrichment/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "web-capture": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "9b323ffee5cf0ea668d8ccc4a4625269482616171b29c2a15117c1e91b9d2237",
+      "skillPath": "web-capture/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "website-auditing": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "a5fe3773d9e9e4f24e4a9ef666efe6f6db12d892c005aaa12d6891f854d900a7",
+      "skillPath": "website-auditing/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "website-building": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "7bf95c3d64a6e32f6ab698e4fac7bd2f0a7285f004d65c237273d57071fcd198",
+      "skillPath": "website-building/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "weekly-planning": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "23747c2a629093d532270c59c6578e9cf07b1cd0607f2f1be2e3c9185df62d9c",
+      "skillPath": "weekly-planning/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "win-loss-review": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "86d020b75eee4c8f2fef3a128f18e54e5f881c5c43b006640b29b11ccf3cf2e1",
+      "skillPath": "win-loss-review/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "workspace-health": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "2fd7d017add2d7a8b87360ce618d3d405309ada5ae676658e15c592cc9566118",
+      "skillPath": "workspace-health/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    },
+    "zoominfo-to-cargo": {
+      "commit": "8204c0647a7e46d4b3db4c90e8635c9c90408956",
+      "computedHash": "f046e4e2a908ede2a3b048671780ea778b421c1480cdeeb9d55e6834ea7ff309",
+      "skillPath": "zoominfo-to-cargo/SKILL.md",
+      "source": "getcargohq/gtm-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

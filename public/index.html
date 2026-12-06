@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TRADITECH — Pipeline contrats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ink: #1a1814;
+  --muted: #6b645a;
+  --paper: #f3efe6;
+  --panel: #ebe4d6;
+  --line: #d4cbb8;
+  --accent: #2f5d50;
+  --accent-2: #b85c38;
+  --won: #2f5d50;
+  --lost: #8a4b3a;
+  --card: #faf7f0;
+  --shadow: 0 1px 0 rgba(26,24,20,.06), 0 12px 28px rgba(26,24,20,.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background:
+  radial-gradient(1200px 600px at 10% -10%, #e7dfcf 0%, transparent 55%),
+  radial-gradient(900px 500px at 100% 0%, #dfe8e2 0%, transparent 50%),
+  var(--paper);
+  color: var(--ink);
+  font-family: Manrope, system-ui, sans-serif;
+  min-height: 100%;
+}
+a { color: var(--accent); }
+.wrap { max-width: 1600px; margin: 0 auto; padding: 28px 20px 60px; }
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+.brand {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin: 0 0 8px;
+}
+.brand span { font-style: italic; color: var(--accent); }
+.sub { color: var(--muted); max-width: 42ch; margin: 0; font-size: .98rem; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 14px 14px 12px;
+}
+.stat b { display: block; font-size: 1.6rem; font-family: "Instrument Serif", serif; }
+.stat span { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+.toolbar input, .toolbar select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 10px 12px;
+  font: inherit;
+  min-width: 160px;
+}
+.toolbar input { flex: 1; min-width: 220px; }
+.hint { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(220px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.col {
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  border: 1px solid var(--line);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+}
+.col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.col-head h2 {
+  margin: 0;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 700;
+}
+.count {
+  font-family: "Instrument Serif", serif;
+  font-size: 1.1rem;
+}
+.col-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  animation: rise .45s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.card.hidden { display: none; }
+.card-head { display: flex; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; font-size: 1rem; line-height: 1.25; }
+.meta-line { margin: 4px 0 0; color: var(--muted); font-size: .78rem; }
+.score {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--paper);
+  font-weight: 700; font-size: .85rem; flex-shrink: 0;
+}
+.contact { margin: 10px 0 6px; font-size: .9rem; }
+.signal { margin: 0 0 10px; font-size: .86rem; color: #3d3830; }
+.row { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }
+.pill {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border: 1px solid var(--line); background: #fff;
+}
+.urg-high { border-color: var(--accent-2); color: var(--accent-2); }
+.urg-medium { border-color: #8a7340; color: #8a7340; }
+.urg-low { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.tag { font-size: .68rem; background: var(--panel); border: 1px solid var(--line); padding: 2px 6px; }
+details summary { cursor: pointer; color: var(--accent); font-size: .82rem; font-weight: 600; }
+.draft {
+  white-space: pre-wrap; font-family: Manrope, sans-serif; font-size: .8rem;
+  background: #fff; border: 1px solid var(--line); padding: 8px; margin: 8px 0 0;
+}
+.card-foot {
+  display: flex; justify-content: space-between; gap: 8px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: .72rem;
+}
+.id { opacity: .7; }
+.empty { color: var(--muted); font-size: .85rem; margin: 12px 4px; }
+.muted { color: var(--muted); font-size: .78rem; }
+.foot {
+  margin-top: 22px; color: var(--muted); font-size: .8rem;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .board { grid-template-columns: repeat(8, minmax(240px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="muted" style="margin:0 0 6px; letter-spacing:.12em; text-transform:uppercase; font-size:.72rem;">Contract pipeline · Paris / IDF</p>
+      <h1 class="brand">TRADITECH <span>Pipeline</span></h1>
+      <p class="sub">Studio d'architecture parisien — conception, permis, suivi de chantier pour petits promoteurs et opérateurs qui veulent un partenaire réactif.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stat-total">14</b><span>Total</span></div>
+      <div class="stat"><b id="stat-hot">0</b><span>Hot (≥75)</span></div>
+      <div class="stat"><b id="stat-new">7</b><span>New</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search company, contact, signal…" />
+    <select id="type">
+      <option value="">All types</option>
+      <option value="promoteur">Promoteur</option>
+      <option value="marchand">Marchand de biens</option>
+      <option value="fitout">Fit-out / reno</option>
+      <option value="amo">AMO / PM</option>
+      <option value="hospitality">Hospitality</option>
+      <option value="other">Other</option>
+    </select>
+    <select id="urgency">
+      <option value="">All urgency</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+    <select id="minScore">
+      <option value="0">Score ≥ 0</option>
+      <option value="50">Score ≥ 50</option>
+      <option value="70">Score ≥ 70</option>
+      <option value="80">Score ≥ 80</option>
+    </select>
+    <span class="hint">Edit statuses in <code>pipeline/leads.json</code> · rebuild with <code>python pipeline/build_board.py</code></span>
+  </div>
+
+  <div class="board">
+    
+<section class="col" data-status="new">
+  <header class="col-head">
+    <h2>New</h2>
+    <span class="count">7</span>
+  </header>
+  <div class="col-body">
+<article class="card" data-id="ld-20261206-004" data-score="84" data-urgency="medium" data-type="promoteur" data-q="erim etienne roesch siren 753308048 — 6 av. de la motte-picquet 75007, 10–19 salariés.">
+  <header class="card-head">
+    <div>
+      <h3>ERIM</h3>
+      <p class="meta-line">promoteur · Paris 7e </p>
+    </div>
+    <div class="score" title="Fit score">84</div>
+  </header>
+  <p class="contact"><strong>Etienne Roesch</strong> — Directeur Général</p>
+  <p class="signal">SIREN 753308048 — 6 av. de La Motte-Picquet 75007, 10–19 salariés.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour M. Roesch,
+
+TRADITECH, studio d'architecture parisien, cherche des promoteurs IDF ouverts à un partenaire conception / permis / suivi plus agile qu'un grand cabinet.
+
+15 minutes pour en parler ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/753308048" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-004</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-005" data-score="80" data-urgency="medium" data-type="promoteur" data-q="sofil à qualifier siren 399236017 — 61 bd de vaugirard 75015, 10–19 salariés, promotion logements.">
+  <header class="card-head">
+    <div>
+      <h3>SOFIL</h3>
+      <p class="meta-line">promoteur · Paris 15e </p>
+    </div>
+    <div class="score" title="Fit score">80</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">SIREN 399236017 — 61 bd de Vaugirard 75015, 10–19 salariés, promotion logements.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH est un studio d'architecture basé à Paris, opérant en Île-de-France. Nous accompagnons des promoteurs sur conception, permis et suivi.
+
+Qui chez SOFIL gère le choix des architectes sur vos prochains programmes ? Un échange de 15 minutes serait utile.
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/399236017" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-005</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-006" data-score="78" data-urgency="medium" data-type="promoteur" data-q="eliasun à qualifier siren 812512929 — 33 rue de croulebarbe 75013, 10–19 salariés.">
+  <header class="card-head">
+    <div>
+      <h3>ELIASUN</h3>
+      <p class="meta-line">promoteur · Paris 13e </p>
+    </div>
+    <div class="score" title="Fit score">78</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">SIREN 812512929 — 33 rue de Croulebarbe 75013, 10–19 salariés.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+Nous sommes TRADITECH, studio d'architecture à Paris. Nous travaillons avec des promoteurs IDF qui veulent un binôme conception / autorisations réactif.
+
+Pourriez-vous m'orienter vers la personne en charge des architectes ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/812512929" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-006</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-011" data-score="76" data-urgency="medium" data-type="promoteur" data-q="alsei residentiel à qualifier siren 537701807 — tour alto, courbevoie, 10–19 salariés.">
+  <header class="card-head">
+    <div>
+      <h3>ALSEI RESIDENTIEL</h3>
+      <p class="meta-line">promoteur · Courbevoie (92) </p>
+    </div>
+    <div class="score" title="Fit score">76</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">SIREN 537701807 — Tour Alto, Courbevoie, 10–19 salariés.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">hauts-de-seine</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH est un studio d'architecture à Paris. Nous accompagnons des promoteurs franciliens sur conception / permis / suivi.
+
+Pourriez-vous m'indiquer le bon interlocuteur programmes ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/537701807" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-011</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-008" data-score="74" data-urgency="medium" data-type="promoteur" data-q="keyden à qualifier adhérent fpi idf — 2 avenue hoche 75008. phone listed on directory.">
+  <header class="card-head">
+    <div>
+      <h3>KEYDEN</h3>
+      <p class="meta-line">promoteur · Paris 8e </p>
+    </div>
+    <div class="score" title="Fit score">74</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">Adhérent FPI IDF — 2 avenue Hoche 75008. Phone listed on directory.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">fpi</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH est un studio d'architecture à Paris. Nous proposons conception + permis + suivi pour promoteurs IDF qui veulent un partenaire agile.
+
+Qui chez KEYDEN sélectionne les architectes ? Un créneau de 15 minutes cette semaine ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://fpifrance.fr/promoteurs/keyden" target="_blank" rel="noopener">fpifrance.fr</a></span>
+    <span class="id">ld-20261206-008</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-010" data-score="72" data-urgency="medium" data-type="promoteur" data-q="neolieux à qualifier fpi idf — 121 av. de malakoff 75116.">
+  <header class="card-head">
+    <div>
+      <h3>NEOLIEUX</h3>
+      <p class="meta-line">promoteur · Paris 16e </p>
+    </div>
+    <div class="score" title="Fit score">72</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">FPI IDF — 121 av. de Malakoff 75116.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">fpi</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH, studio d'architecture parisien, travaille avec des promoteurs IDF sur conception, permis et suivi.
+
+Qui chez NEOLIEUX pilote le choix des architectes ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://fpifrance.fr/promoteurs/neolieux" target="_blank" rel="noopener">fpifrance.fr</a></span>
+    <span class="id">ld-20261206-010</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-013" data-score="70" data-urgency="medium" data-type="promoteur" data-q="citic à qualifier promoteur idf + aménagement paca — public site; qualify active idf pipeline.">
+  <header class="card-head">
+    <div>
+      <h3>CITIC</h3>
+      <p class="meta-line">promoteur · Île-de-France / PACA <a href="https://www.citic.fr/" target="_blank" rel="noopener">site</a></p>
+    </div>
+    <div class="score" title="Fit score">70</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">Promoteur IDF + aménagement PACA — public site; qualify active IDF pipeline.</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">idf</span><span class="tag">web</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH, studio d'architecture parisien, accompagne des promoteurs IDF sur conception, permis et suivi.
+
+Qui pilote vos opérations franciliennes côté architecture ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://www.citic.fr/" target="_blank" rel="noopener">web</a></span>
+    <span class="id">ld-20261206-013</span>
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="col" data-status="qualified">
+  <header class="col-head">
+    <h2>Qualified</h2>
+    <span class="count">6</span>
+  </header>
+  <div class="col-body">
+<article class="card" data-id="ld-20261206-001" data-score="92" data-urgency="high" data-type="promoteur" data-q="cim promotion stéphane melano siren 535395198 — promoteur logements, 1–2 salariés, hq 55 av. marceau 75016. tiny operator = ideal first client.">
+  <header class="card-head">
+    <div>
+      <h3>CIM PROMOTION</h3>
+      <p class="meta-line">promoteur · Paris 16e </p>
+    </div>
+    <div class="score" title="Fit score">92</div>
+  </header>
+  <p class="contact"><strong>Stéphane Melano</strong> — Président de SAS</p>
+  <p class="signal">SIREN 535395198 — promoteur logements, 1–2 salariés, HQ 55 av. Marceau 75016. Tiny operator = ideal first client.</p>
+  <div class="row">
+    <span class="pill urg-high">high</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">micro</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour M. Melano,
+
+Je suis de TRADITECH, studio d'architecture basé à Paris. Nous accompagnons des promoteurs de taille humaine sur la conception, le permis et le suivi — avec une réactivité rare chez les grands cabinets.
+
+Seriez-vous ouverts à un échange de 15 minutes sur vos prochains programmes en IDF ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/535395198" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-001</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-002" data-score="88" data-urgency="high" data-type="promoteur" data-q="imodev ghislain pironneau siren 452650922 — 5 rue de logelbach 75017, 10–19 salariés, promotion logements.">
+  <header class="card-head">
+    <div>
+      <h3>IMODEV</h3>
+      <p class="meta-line">promoteur · Paris 17e </p>
+    </div>
+    <div class="score" title="Fit score">88</div>
+  </header>
+  <p class="contact"><strong>Ghislain Pironneau</strong> — Gérant</p>
+  <p class="signal">SIREN 452650922 — 5 rue de Logelbach 75017, 10–19 salariés, promotion logements.</p>
+  <div class="row">
+    <span class="pill urg-high">high</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour M. Pironneau,
+
+TRADITECH est un studio d'architecture parisien. Nous travaillons avec des promoteurs IDF qui veulent un partenaire conception / permis / suivi, sans lourdeur de grand cabinet.
+
+Auriez-vous 15 minutes pour échanger sur vos opérations en cours ou à venir ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/452650922" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-002</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-003" data-score="86" data-urgency="high" data-type="promoteur" data-q="tagerim promotion marie-astrid quentin siren 409266228 — 8 rue bayen 75017, 10–19 salariés.">
+  <header class="card-head">
+    <div>
+      <h3>TAGERIM PROMOTION</h3>
+      <p class="meta-line">promoteur · Paris 17e </p>
+    </div>
+    <div class="score" title="Fit score">86</div>
+  </header>
+  <p class="contact"><strong>Marie-Astrid Quentin</strong> — Présidente de SAS</p>
+  <p class="signal">SIREN 409266228 — 8 rue Bayen 75017, 10–19 salariés.</p>
+  <div class="row">
+    <span class="pill urg-high">high</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour Mme Quentin,
+
+Nous sommes TRADITECH, studio d'architecture à Paris. Nous aidons des promoteurs IDF sur la conception et les autorisations, avec un suivi de chantier serré.
+
+Seriez-vous disponibles pour un court échange sur vos programmes ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/409266228" target="_blank" rel="noopener">recherche-entreprises.api.gouv.fr</a></span>
+    <span class="id">ld-20261206-003</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-014" data-score="85" data-urgency="high" data-type="promoteur" data-q="amg sarl à qualifier promoteur au 142 bd exelmans 75016 — classic micro promoteur listing.">
+  <header class="card-head">
+    <div>
+      <h3>Amg SARL</h3>
+      <p class="meta-line">promoteur · Paris 16e </p>
+    </div>
+    <div class="score" title="Fit score">85</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">Promoteur au 142 bd Exelmans 75016 — classic micro promoteur listing.</p>
+  <div class="row">
+    <span class="pill urg-high">high</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">paris</span><span class="tag">micro</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+TRADITECH est un studio d'architecture à Paris. Nous travaillons avec des promoteurs de taille humaine sur conception, permis et suivi de chantier.
+
+Auriez-vous 15 minutes pour échanger sur vos projets ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://www.pagesjaunes.fr/pros/58138324" target="_blank" rel="noopener">pagesjaunes.fr</a></span>
+    <span class="id">ld-20261206-014</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-009" data-score="83" data-urgency="high" data-type="promoteur" data-q="l &amp; p immobilier à qualifier fpi idf — 23 rue marceau 92130 issy. mobile on directory → likely small structure.">
+  <header class="card-head">
+    <div>
+      <h3>L &amp; P IMMOBILIER</h3>
+      <p class="meta-line">promoteur · Issy-les-Moulineaux (92) </p>
+    </div>
+    <div class="score" title="Fit score">83</div>
+  </header>
+  <p class="contact"><strong>À qualifier</strong></p>
+  <p class="signal">FPI IDF — 23 rue Marceau 92130 Issy. Mobile on directory → likely small structure.</p>
+  <div class="row">
+    <span class="pill urg-high">high</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">hauts-de-seine</span><span class="tag">fpi</span><span class="tag">small</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour,
+
+Je suis de TRADITECH (architecture, Paris / IDF). Nous aidons des promoteurs de taille humaine sur conception et autorisations.
+
+Auriez-vous 15 minutes pour voir si on peut être utiles sur vos prochains dossiers ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://fpifrance.fr/promoteurs/l-p-immobilier" target="_blank" rel="noopener">fpifrance.fr</a></span>
+    <span class="id">ld-20261206-009</span>
+  </footer>
+</article>
+
+<article class="card" data-id="ld-20261206-007" data-score="82" data-urgency="medium" data-type="promoteur" data-q="logih bruno moscardini siren 391626801 — promoteur idf/normandie, hq suresnes; site public programmes. aussi daniel biard (gérant).">
+  <header class="card-head">
+    <div>
+      <h3>LOGIH</h3>
+      <p class="meta-line">promoteur · Suresnes (92) <a href="https://logih.polylogis.immo/" target="_blank" rel="noopener">site</a></p>
+    </div>
+    <div class="score" title="Fit score">82</div>
+  </header>
+  <p class="contact"><strong>Bruno Moscardini</strong> — Directeur Général</p>
+  <p class="signal">SIREN 391626801 — promoteur IDF/Normandie, HQ Suresnes; site public programmes. Aussi Daniel Biard (gérant).</p>
+  <div class="row">
+    <span class="pill urg-medium">medium</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">promoteur</span><span class="tag">hauts-de-seine</span><span class="tag">naf-41.10A</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour M. Moscardini,
+
+TRADITECH, studio d'architecture parisien, accompagne des promoteurs IDF sur conception, permis et suivi de chantier.
+
+Seriez-vous ouverts à un échange court sur vos prochaines opérations franciliennes ?
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/391626801" target="_blank" rel="noopener">recherche-entreprises + web</a></span>
+    <span class="id">ld-20261206-007</span>
+  </footer>
+</article>
+</div>
+</section>
+
+<section class="col" data-status="contacted">
+  <header class="col-head">
+    <h2>Contacted</h2>
+    <span class="count">0</span>
+  </header>
+  <div class="col-body"><p class="empty">Empty</p></div>
+</section>
+
+<section class="col" data-status="meeting">
+  <header class="col-head">
+    <h2>Meeting</h2>
+    <span class="count">0</span>
+  </header>
+  <div class="col-body"><p class="empty">Empty</p></div>
+</section>
+
+<section class="col" data-status="proposal">
+  <header class="col-head">
+    <h2>Proposal</h2>
+    <span class="count">0</span>
+  </header>
+  <div class="col-body"><p class="empty">Empty</p></div>
+</section>
+
+<section class="col" data-status="won">
+  <header class="col-head">
+    <h2>Won</h2>
+    <span class="count">0</span>
+  </header>
+  <div class="col-body"><p class="empty">Empty</p></div>
+</section>
+
+<section class="col" data-status="lost">
+  <header class="col-head">
+    <h2>Lost</h2>
+    <span class="count">0</span>
+  </header>
+  <div class="col-body"><p class="empty">Empty</p></div>
+</section>
+
+<section class="col" data-status="nurture">
+  <header class="col-head">
+    <h2>Nurture</h2>
+    <span class="count">1</span>
+  </header>
+  <div class="col-body">
+<article class="card" data-id="ld-20261206-012" data-score="68" data-urgency="low" data-type="other" data-q="lidimo emeric eveno paris real-estate founder — may refer small ops or need fit-out partners; not classic promoteur.">
+  <header class="card-head">
+    <div>
+      <h3>LIDIMO</h3>
+      <p class="meta-line">other · Paris <a href="https://lidimo.fr" target="_blank" rel="noopener">site</a></p>
+    </div>
+    <div class="score" title="Fit score">68</div>
+  </header>
+  <p class="contact"><strong>Emeric Eveno</strong> — Co-fondateur</p>
+  <p class="signal">Paris real-estate founder — may refer small ops or need fit-out partners; not classic promoteur.</p>
+  <div class="row">
+    <span class="pill urg-low">low</span>
+    <span class="muted">—</span>
+  </div>
+  <div class="tags"><span class="tag">referral</span><span class="tag">paris</span><span class="tag">founder</span></div>
+  <details>
+    <summary>Outreach draft</summary>
+    <pre class="draft">Bonjour Emeric,
+
+TRADITECH (architecture, Paris) cherche des opérateurs et promoteurs IDF ouverts à un studio agile. Si LIDIMO croise ce type de dossiers, on serait ravis d'échanger 15 minutes.
+
+Cordialement,
+TRADITECH</pre>
+  </details>
+  <footer class="card-foot">
+    <span>src: <a href="https://www.linkedin.com/in/emeric-eveno-b5337125" target="_blank" rel="noopener">people_company_search</a></span>
+    <span class="id">ld-20261206-012</span>
+  </footer>
+</article>
+</div>
+</section>
+
+  </div>
+
+  <footer class="foot">
+    <span>Generated 2026-12-06T14:18:53+01:00 · data updated 2026-12-06T14:20:00+01:00</span>
+    <span>Agent finds &amp; drafts · you sell (RGPD: no auto-send)</span>
+  </footer>
+</div>
+<script id="pipeline-data" type="application/json">{"meta": {"firm": "TRADITECH", "city": "Paris", "operate": "Île-de-France", "positioning": "Studio d'architecture parisien — conception, permis, suivi de chantier pour petits promoteurs et opérateurs qui veulent un partenaire réactif.", "updated_at": "2026-12-06T14:20:00+01:00", "schema_version": 1, "last_chase": {"at": "2026-12-06T14:20:00+01:00", "sources": ["recherche-entreprises.api.gouv.fr (NAF 41.10A, Paris)", "fpifrance.fr promoteurs IDF", "people_company_search / Firecrawl"], "notes": "First seed chase. Prefer 1–49 headcount, Paris/IDF HQ. No auto-outreach."}}, "leads": [{"id": "ld-20261206-001", "company": "CIM PROMOTION", "company_type": "promoteur", "size_hint": "1–2", "location": "Paris 16e", "contact_name": "Stéphane Melano", "title": "Président de SAS", "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/535395198", "fit_score": 92, "urgency": "high", "status": "qualified", "project_signal": "SIREN 535395198 — promoteur logements, 1–2 salariés, HQ 55 av. Marceau 75016. Tiny operator = ideal first client.", "outreach_draft_fr": "Bonjour M. Melano,\n\nJe suis de TRADITECH, studio d'architecture basé à Paris. Nous accompagnons des promoteurs de taille humaine sur la conception, le permis et le suivi — avec une réactivité rare chez les grands cabinets.\n\nSeriez-vous ouverts à un échange de 15 minutes sur vos prochains programmes en IDF ?\n\nCordialement,\nTRADITECH", "notes": "Top ICP. Enrich email next.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "micro", "naf-41.10A"]}, {"id": "ld-20261206-002", "company": "IMODEV", "company_type": "promoteur", "size_hint": "10–19", "location": "Paris 17e", "contact_name": "Ghislain Pironneau", "title": "Gérant", "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/452650922", "fit_score": 88, "urgency": "high", "status": "qualified", "project_signal": "SIREN 452650922 — 5 rue de Logelbach 75017, 10–19 salariés, promotion logements.", "outreach_draft_fr": "Bonjour M. Pironneau,\n\nTRADITECH est un studio d'architecture parisien. Nous travaillons avec des promoteurs IDF qui veulent un partenaire conception / permis / suivi, sans lourdeur de grand cabinet.\n\nAuriez-vous 15 minutes pour échanger sur vos opérations en cours ou à venir ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "naf-41.10A"]}, {"id": "ld-20261206-003", "company": "TAGERIM PROMOTION", "company_type": "promoteur", "size_hint": "10–19", "location": "Paris 17e", "contact_name": "Marie-Astrid Quentin", "title": "Présidente de SAS", "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/409266228", "fit_score": 86, "urgency": "high", "status": "qualified", "project_signal": "SIREN 409266228 — 8 rue Bayen 75017, 10–19 salariés.", "outreach_draft_fr": "Bonjour Mme Quentin,\n\nNous sommes TRADITECH, studio d'architecture à Paris. Nous aidons des promoteurs IDF sur la conception et les autorisations, avec un suivi de chantier serré.\n\nSeriez-vous disponibles pour un court échange sur vos programmes ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "naf-41.10A"]}, {"id": "ld-20261206-004", "company": "ERIM", "company_type": "promoteur", "size_hint": "10–19", "location": "Paris 7e", "contact_name": "Etienne Roesch", "title": "Directeur Général", "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/753308048", "fit_score": 84, "urgency": "medium", "status": "new", "project_signal": "SIREN 753308048 — 6 av. de La Motte-Picquet 75007, 10–19 salariés.", "outreach_draft_fr": "Bonjour M. Roesch,\n\nTRADITECH, studio d'architecture parisien, cherche des promoteurs IDF ouverts à un partenaire conception / permis / suivi plus agile qu'un grand cabinet.\n\n15 minutes pour en parler ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "naf-41.10A"]}, {"id": "ld-20261206-005", "company": "SOFIL", "company_type": "promoteur", "size_hint": "10–19", "location": "Paris 15e", "contact_name": "À qualifier", "title": null, "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/399236017", "fit_score": 80, "urgency": "medium", "status": "new", "project_signal": "SIREN 399236017 — 61 bd de Vaugirard 75015, 10–19 salariés, promotion logements.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH est un studio d'architecture basé à Paris, opérant en Île-de-France. Nous accompagnons des promoteurs sur conception, permis et suivi.\n\nQui chez SOFIL gère le choix des architectes sur vos prochains programmes ? Un échange de 15 minutes serait utile.\n\nCordialement,\nTRADITECH", "notes": "Need decision-maker name.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "naf-41.10A"]}, {"id": "ld-20261206-006", "company": "ELIASUN", "company_type": "promoteur", "size_hint": "10–19", "location": "Paris 13e", "contact_name": "À qualifier", "title": null, "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/812512929", "fit_score": 78, "urgency": "medium", "status": "new", "project_signal": "SIREN 812512929 — 33 rue de Croulebarbe 75013, 10–19 salariés.", "outreach_draft_fr": "Bonjour,\n\nNous sommes TRADITECH, studio d'architecture à Paris. Nous travaillons avec des promoteurs IDF qui veulent un binôme conception / autorisations réactif.\n\nPourriez-vous m'orienter vers la personne en charge des architectes ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "naf-41.10A"]}, {"id": "ld-20261206-007", "company": "LOGIH", "company_type": "promoteur", "size_hint": "10–19", "location": "Suresnes (92)", "contact_name": "Bruno Moscardini", "title": "Directeur Général", "email": null, "phone": null, "linkedin": null, "website": "https://logih.polylogis.immo/", "source": "recherche-entreprises + web", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391626801", "fit_score": 82, "urgency": "medium", "status": "qualified", "project_signal": "SIREN 391626801 — promoteur IDF/Normandie, HQ Suresnes; site public programmes. Aussi Daniel Biard (gérant).", "outreach_draft_fr": "Bonjour M. Moscardini,\n\nTRADITECH, studio d'architecture parisien, accompagne des promoteurs IDF sur conception, permis et suivi de chantier.\n\nSeriez-vous ouverts à un échange court sur vos prochaines opérations franciliennes ?\n\nCordialement,\nTRADITECH", "notes": "Alt contact: Daniel Biard (gérant).", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "hauts-de-seine", "naf-41.10A"]}, {"id": "ld-20261206-008", "company": "KEYDEN", "company_type": "promoteur", "size_hint": "unknown", "location": "Paris 8e", "contact_name": "À qualifier", "title": null, "email": null, "phone": "01 43 79 76 60", "linkedin": null, "website": null, "source": "fpifrance.fr", "source_url": "https://fpifrance.fr/promoteurs/keyden", "fit_score": 74, "urgency": "medium", "status": "new", "project_signal": "Adhérent FPI IDF — 2 avenue Hoche 75008. Phone listed on directory.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH est un studio d'architecture à Paris. Nous proposons conception + permis + suivi pour promoteurs IDF qui veulent un partenaire agile.\n\nQui chez KEYDEN sélectionne les architectes ? Un créneau de 15 minutes cette semaine ?\n\nCordialement,\nTRADITECH", "notes": "Phone from FPI public listing.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "fpi"]}, {"id": "ld-20261206-009", "company": "L & P IMMOBILIER", "company_type": "promoteur", "size_hint": "unknown", "location": "Issy-les-Moulineaux (92)", "contact_name": "À qualifier", "title": null, "email": null, "phone": "06 62 75 61 59", "linkedin": null, "website": null, "source": "fpifrance.fr", "source_url": "https://fpifrance.fr/promoteurs/l-p-immobilier", "fit_score": 83, "urgency": "high", "status": "qualified", "project_signal": "FPI IDF — 23 rue Marceau 92130 Issy. Mobile on directory → likely small structure.", "outreach_draft_fr": "Bonjour,\n\nJe suis de TRADITECH (architecture, Paris / IDF). Nous aidons des promoteurs de taille humaine sur conception et autorisations.\n\nAuriez-vous 15 minutes pour voir si on peut être utiles sur vos prochains dossiers ?\n\nCordialement,\nTRADITECH", "notes": "Strong small-dev signal (mobile listed).", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "hauts-de-seine", "fpi", "small"]}, {"id": "ld-20261206-010", "company": "NEOLIEUX", "company_type": "promoteur", "size_hint": "unknown", "location": "Paris 16e", "contact_name": "À qualifier", "title": null, "email": null, "phone": "01 40 72 20 20", "linkedin": null, "website": null, "source": "fpifrance.fr", "source_url": "https://fpifrance.fr/promoteurs/neolieux", "fit_score": 72, "urgency": "medium", "status": "new", "project_signal": "FPI IDF — 121 av. de Malakoff 75116.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH, studio d'architecture parisien, travaille avec des promoteurs IDF sur conception, permis et suivi.\n\nQui chez NEOLIEUX pilote le choix des architectes ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "fpi"]}, {"id": "ld-20261206-011", "company": "ALSEI RESIDENTIEL", "company_type": "promoteur", "size_hint": "10–19", "location": "Courbevoie (92)", "contact_name": "À qualifier", "title": null, "email": null, "phone": null, "linkedin": null, "website": null, "source": "recherche-entreprises.api.gouv.fr", "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/537701807", "fit_score": 76, "urgency": "medium", "status": "new", "project_signal": "SIREN 537701807 — Tour Alto, Courbevoie, 10–19 salariés.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH est un studio d'architecture à Paris. Nous accompagnons des promoteurs franciliens sur conception / permis / suivi.\n\nPourriez-vous m'indiquer le bon interlocuteur programmes ?\n\nCordialement,\nTRADITECH", "notes": null, "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "hauts-de-seine", "naf-41.10A"]}, {"id": "ld-20261206-012", "company": "LIDIMO", "company_type": "other", "size_hint": "startup", "location": "Paris", "contact_name": "Emeric Eveno", "title": "Co-fondateur", "email": null, "phone": null, "linkedin": "https://www.linkedin.com/in/emeric-eveno-b5337125", "website": "https://lidimo.fr", "source": "people_company_search", "source_url": "https://www.linkedin.com/in/emeric-eveno-b5337125", "fit_score": 68, "urgency": "low", "status": "nurture", "project_signal": "Paris real-estate founder — may refer small ops or need fit-out partners; not classic promoteur.", "outreach_draft_fr": "Bonjour Emeric,\n\nTRADITECH (architecture, Paris) cherche des opérateurs et promoteurs IDF ouverts à un studio agile. Si LIDIMO croise ce type de dossiers, on serait ravis d'échanger 15 minutes.\n\nCordialement,\nTRADITECH", "notes": "Network / referral play, not core ICP.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["referral", "paris", "founder"]}, {"id": "ld-20261206-013", "company": "CITIC", "company_type": "promoteur", "size_hint": "unknown", "location": "Île-de-France / PACA", "contact_name": "À qualifier", "title": null, "email": null, "phone": null, "linkedin": null, "website": "https://www.citic.fr/", "source": "web", "source_url": "https://www.citic.fr/", "fit_score": 70, "urgency": "medium", "status": "new", "project_signal": "Promoteur IDF + aménagement PACA — public site; qualify active IDF pipeline.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH, studio d'architecture parisien, accompagne des promoteurs IDF sur conception, permis et suivi.\n\nQui pilote vos opérations franciliennes côté architecture ?\n\nCordialement,\nTRADITECH", "notes": "Confirm IDF programme activity before calling.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "idf", "web"]}, {"id": "ld-20261206-014", "company": "Amg SARL", "company_type": "promoteur", "size_hint": "micro", "location": "Paris 16e", "contact_name": "À qualifier", "title": null, "email": null, "phone": null, "linkedin": null, "website": null, "source": "pagesjaunes.fr", "source_url": "https://www.pagesjaunes.fr/pros/58138324", "fit_score": 85, "urgency": "high", "status": "qualified", "project_signal": "Promoteur au 142 bd Exelmans 75016 — classic micro promoteur listing.", "outreach_draft_fr": "Bonjour,\n\nTRADITECH est un studio d'architecture à Paris. Nous travaillons avec des promoteurs de taille humaine sur conception, permis et suivi de chantier.\n\nAuriez-vous 15 minutes pour échanger sur vos projets ?\n\nCordialement,\nTRADITECH", "notes": "Verify still active (SIREN) before outreach.", "created_at": "2026-12-06T14:20:00+01:00", "updated_at": "2026-12-06T14:20:00+01:00", "last_touched_at": null, "tags": ["promoteur", "paris", "micro"]}]}</script>
+<script>
+const cards = [...document.querySelectorAll('.card')];
+const hot = cards.filter(c => Number(c.dataset.score) >= 75).length;
+document.getElementById('stat-hot').textContent = String(hot);
+
+const q = document.getElementById('q');
+const type = document.getElementById('type');
+const urgency = document.getElementById('urgency');
+const minScore = document.getElementById('minScore');
+
+function apply() {
+  const query = q.value.trim().toLowerCase();
+  const t = type.value;
+  const u = urgency.value;
+  const min = Number(minScore.value);
+  cards.forEach(c => {
+    const okQ = !query || (c.dataset.q || '').includes(query);
+    const okT = !t || (c.dataset.type || '') === t;
+    const okU = !u || c.dataset.urgency === u;
+    const okS = Number(c.dataset.score || 0) >= min;
+    c.classList.toggle('hidden', !(okQ && okT && okU && okS));
+  });
+  document.querySelectorAll('.col').forEach(col => {
+    const visible = col.querySelectorAll('.card:not(.hidden)').length;
+    col.querySelector('.count').textContent = String(visible);
+  });
+}
+[q, type, urgency, minScore].forEach(el => el.addEventListener('input', apply));
+</script>
+</body>
+</html>
