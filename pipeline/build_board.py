@@ -21,6 +21,7 @@ STATUSES = [
     ("won", "Won"),
     ("lost", "Lost"),
     ("nurture", "Nurture"),
+    ("obsolete", "Obsolete"),
 ]
 
 
@@ -59,6 +60,8 @@ def build_html(data: dict) -> str:
             score = lead.get("fit_score") if lead.get("fit_score") is not None else "—"
             urgency = lead.get("urgency") or "low"
             signal = lead.get("project_signal") or ""
+            obsolete_reason = lead.get("obsolete_reason") or ""
+            verified = lead.get("last_verified_at") or ""
             source = lead.get("source") or ""
             source_url = lead.get("source_url")
             source_html = (
@@ -73,9 +76,17 @@ def build_html(data: dict) -> str:
                 if website
                 else ""
             )
+            obsolete_html = (
+                f'<p class="obsolete-reason"><strong>Obsolete:</strong> {esc(obsolete_reason)}</p>'
+                if obsolete_reason
+                else ""
+            )
+            verified_html = (
+                f'<span class="muted">verified {esc(verified)}</span>' if verified else ""
+            )
             cards.append(
                 f"""
-<article class="card" data-id="{esc(lead.get('id'))}" data-score="{esc(score)}" data-urgency="{esc(urgency)}" data-type="{esc(lead.get('company_type'))}" data-q="{(esc(lead.get('company')) + ' ' + esc(contact) + ' ' + esc(signal)).lower()}">
+<article class="card" data-id="{esc(lead.get('id'))}" data-score="{esc(score)}" data-urgency="{esc(urgency)}" data-type="{esc(lead.get('company_type'))}" data-q="{(esc(lead.get('company')) + ' ' + esc(contact) + ' ' + esc(signal) + ' ' + esc(obsolete_reason)).lower()}">
   <header class="card-head">
     <div>
       <h3>{esc(lead.get('company'))}</h3>
@@ -85,6 +96,7 @@ def build_html(data: dict) -> str:
   </header>
   <p class="contact"><strong>{esc(contact)}</strong>{(' — ' + esc(title)) if title else ''}</p>
   <p class="signal">{esc(signal)}</p>
+  {obsolete_html}
   <div class="row">
     <span class="pill urg-{esc(urgency)}">{esc(urgency)}</span>
     <span class="muted">{esc(email)}</span>
@@ -96,6 +108,7 @@ def build_html(data: dict) -> str:
   </details>
   <footer class="card-foot">
     <span>src: {source_html}</span>
+    {verified_html}
     <span class="id">{esc(lead.get('id'))}</span>
   </footer>
 </article>
@@ -253,6 +266,8 @@ a {{ color: var(--accent); }}
 }}
 .contact {{ margin: 10px 0 6px; font-size: .9rem; }}
 .signal {{ margin: 0 0 10px; font-size: .86rem; color: #3d3830; }}
+.obsolete-reason {{ margin: 0 0 10px; font-size: .82rem; color: var(--lost); }}
+.col[data-status="obsolete"] .card {{ opacity: .72; }}
 .row {{ display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }}
 .pill {{
   font-size: .7rem; text-transform: uppercase; letter-spacing: .06em;

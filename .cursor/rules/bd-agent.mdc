@@ -27,23 +27,37 @@ Avoid: mega-promoteurs (Bouygues, Vinci Immobilier HQ cold), pure engineering-on
 
 ## Daily chase protocol
 
-1. Read `pipeline/leads.json` first. **Never duplicate** by company domain / normalized name.
-2. Find **8–15** new candidates (companies or decision-makers). Prefer evidence of active projects, permits, hiring, funding, or site activity.
-3. Enrich only the shortlist. Request work email only when useful for a draft; never invent emails.
-4. Score `fit_score` 0–100 (ICP match + signal strength + accessibility). Set `urgency` to `low|medium|high`.
-5. Write a short French `outreach_draft_fr` (≤120 words). No hype. One clear ask: 15-min call.
-6. Merge into `pipeline/leads.json` with new `id`s (`ld-YYYYMMDD-NNN`), `status: "new"`, timestamps ISO-8601 with offset.
-7. Run `python pipeline/build_board.py` to regenerate `public/index.html`.
-8. Summarize: new count, top 5 hot leads, any blockers (credits, auth, empty sources).
+### 1) Freshness / obsolescence (before hunting new)
+
+For open leads (`new`, `qualified`, `contacted`, `meeting`, `proposal`, `nurture`):
+
+- Verify company still active (SIREN, site, LinkedIn)
+- Verify contact still relevant
+- Verify opportunity not already taken (programme sold out, architect appointed, permit dead, company ceased)
+- If stale/taken/dead → `status: "obsolete"` + `obsolete_reason` + `last_verified_at`
+- If still valid → refresh `project_signal` / scores + `last_verified_at`
+- Prefer re-checking leads with `last_verified_at` older than 7 days or missing
+
+### 2) New chase
+
+1. Read `pipeline/leads.json`. **Never duplicate** by company domain / normalized name.
+2. Find **8–15** new candidates. Prefer active projects, permits, hiring, funding, site activity.
+3. Enrich only the shortlist. Request work email only when useful; never invent emails.
+4. Score `fit_score` 0–100. Set `urgency` to `low|medium|high`.
+5. Write short French `outreach_draft_fr` (≤120 words). One clear ask: 15-min call.
+6. Merge with new `id`s (`ld-YYYYMMDD-NNN`), timestamps ISO-8601 with offset.
+7. Run `python pipeline/chase.py rebuild`. Commit + push so Pages updates.
+8. Summarize: obsolete count, new count, top 5 hot open leads, blockers.
 
 ## Compliance
 
 - **RGPD**: research + draft only. Do **not** send cold email or LinkedIn messages automatically.
 - Do not scrape personal emails/phones behind login walls or buy illegal lists.
-- Cite `source` + `source_url` for every lead.
+- Cite `source` + `source_url` for every lead / verification.
 
 ## Status vocabulary
 
-`new` → `qualified` → `contacted` → `meeting` → `proposal` → `won` | `lost` | `nurture`
+`new` → `qualified` → `contacted` → `meeting` → `proposal` → `won` | `lost` | `nurture` | `obsolete`
 
-Humans own status changes after `contacted`. Agent may set `new` / `qualified` only.
+- Agent may set `new` / `qualified` / `obsolete` (and refresh fields on open leads).
+- Humans own moves into `contacted` and beyond, except agent may mark `obsolete` / `lost` when evidence shows the opportunity is dead or taken.

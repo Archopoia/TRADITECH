@@ -31,6 +31,7 @@ STATUSES = {
     "won",
     "lost",
     "nurture",
+    "obsolete",
 }
 
 
